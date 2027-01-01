@@ -61,7 +61,7 @@ cd android
 
 Run `npm run android:sync` again after every change to the web code.
 
-Icons and splash screens are generated from `resources/*.svg`. After editing them, render the SVGs to the matching PNGs and run `npx @capacitor/assets generate --android`.
+Icon and splash sources are the PNGs in `resources/` (the previous SVGs are kept in `resources/old/`). After replacing them, run `npx @capacitor/assets generate --android`. The full-screen opening artwork is `public/splash.webp`, shown by `index.html` and faded out by `src/splash.ts` (Android 12+ only allows an icon in the system splash).
 
 ## End-to-end test
 
@@ -93,7 +93,7 @@ Bottom navigation: **Space, Journal, Insights, Settings**. Space gives access to
 
 Deep Midnight `#151B2B`, Muted Lavender `#A69BC9`, Soft Sage `#9EAD9C`, Warm Ivory `#F4F0E8`, Dusty Blue `#8295AC` and Charcoal `#24272D` are used sparingly. Light mode is warm ivory with charcoal text (no pure white). Dark mode is its own palette of deep navy, muted lavender and soft off-white text. Text colours were checked for WCAG AA contrast (4.5:1 or more) in light, dark and sepia themes.
 
-The icon is a crescent moon inside an open circle on a lavender-to-navy gradient (`resources/icon-only.svg`, adaptive icon foreground and background provided). The splash screen is the same mark on deep midnight.
+The icon is a lit window in a dark room with the app name (`resources/icon-only.png`; `icon-foreground.png` is the version that fits a circular mask). The splash is the same room with an empty chair in the window light.
 
 Accessibility: text scales with the text-size setting, screen-reader labels on icon buttons, radio and switch roles on choices, live regions for the timers, visible focus rings, touch targets of at least 44 px, and reduced motion from either the system setting or the in-app switch.
 
